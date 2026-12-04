@@ -51,7 +51,10 @@ set(DYLIB_COMPAT_VERSION "1.0.0")
 set(DYLIB_CURRENT_VERSION "1.0.0")
 set(DYLIB_INSTALL_NAME "/usr/lib/libresolv.9.dylib")
 
-add_circular(resolv-darwin FAT
+add_circular(resolv-darwin FAT PPC
+	PPC_SOURCES ${resolv_sources}
+	PPC_OPTIONS -DUSE__RES_9 -I${CMAKE_CURRENT_SOURCE_DIR} -I${CMAKE_CURRENT_SOURCE_DIR}/dnsinfo
+	PPC_SIBLINGS system_info system_c system_kernel system_malloc system_pthread platform system_dyld
 	SOURCES
 		${resolv_sources}
 	SIBLINGS
