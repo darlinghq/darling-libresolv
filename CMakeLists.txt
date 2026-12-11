@@ -23,8 +23,8 @@ set(resolv_sources
 	dns.c
 	dns_util.c
 	dst_api.c
-	dst_hmac_link.c
-	dst_support.c
+	hmac_link.c
+	support.c
 	ns_date.c
 	ns_name.c
 	ns_netint.c
@@ -33,6 +33,7 @@ set(resolv_sources
 	ns_samedomain.c
 	ns_sign.c
 	ns_ttl.c
+	mtctxres.c
 	ns_verify.c
 	res_comp.c
 	res_data.c
@@ -42,6 +43,7 @@ set(resolv_sources
 	res_mkquery.c
 	res_mkupdate.c
 	res_query.c
+	res_state.c
 	res_send.c
 	res_sendsigned.c
 	res_update.c
