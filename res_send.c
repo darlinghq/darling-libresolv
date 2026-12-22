@@ -1169,8 +1169,9 @@ vc_same_ns:
 			{
 				*terrno = errno;
 				Perror(statp, stderr, "setsockopt(vc, SO_RCVTIMEO)", errno);
+				*send_status = DNS_RES_STATUS_CONNECTION_FAILED;
 				res_nclose(statp);
-				return DNS_RES_STATUS_CONNECTION_FAILED;
+				return (0);
 			}
 		}
 #endif

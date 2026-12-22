@@ -6,6 +6,7 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR}/../external/libdispatch/)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/../external/libdispatch/private)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR})
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/dnsinfo)
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/darling/private-include)
 
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fblocks -nostdinc -DUSE__RES_9")
 set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -nostdlib")
@@ -55,8 +56,8 @@ set(DYLIB_INSTALL_NAME "/usr/lib/libresolv.9.dylib")
 
 add_circular(resolv-darwin FAT PPC
 	PPC_SOURCES ${resolv_sources}
-	PPC_OPTIONS -DUSE__RES_9 -I${CMAKE_CURRENT_SOURCE_DIR} -I${CMAKE_CURRENT_SOURCE_DIR}/dnsinfo
-	PPC_SIBLINGS system_info system_c system_kernel system_malloc system_pthread platform system_dyld
+	PPC_OPTIONS -DUSE__RES_9 -I${CMAKE_CURRENT_SOURCE_DIR} -I${CMAKE_CURRENT_SOURCE_DIR}/dnsinfo -I${CMAKE_CURRENT_SOURCE_DIR}/darling/private-include
+	PPC_SIBLINGS system_info system_c system_kernel system_malloc system_pthread platform system_dyld commonCrypto
 	SOURCES
 		${resolv_sources}
 	SIBLINGS
@@ -71,6 +72,7 @@ add_circular(resolv-darwin FAT PPC
 		system_configuration
 		system_dyld
 		platform
+		commonCrypto
 )
 set_target_properties(resolv-darwin PROPERTIES OUTPUT_NAME "resolv.9")
 

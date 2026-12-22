@@ -71,9 +71,17 @@
  */
 extern struct __res_state _res;
 
+#ifndef dyld_2024_SU_E_os_versions // not in the public AvailabilityVersions yet: macOS 15.4
+#define dyld_2024_SU_E_os_versions ((dyld_build_version_t){ PLATFORM_MACOS, 0x000f0400 })
+#endif
+
 static int
 use_global_state(void)
 {
+#if defined(DARLING) && defined(__ppc__)
+	/* every ppc program is older, and dyld has no dyld_program_minos_at_least() there */
+	return (1);
+#else
 	static int minos_requires_global = -1;
 
 	if (thr_main() != 0)
@@ -85,6 +93,7 @@ use_global_state(void)
 	}
 
 	return (minos_requires_global);
+#endif
 }
 
 #else
