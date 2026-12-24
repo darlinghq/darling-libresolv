@@ -2,7 +2,7 @@
 
 ## Upstream URL
 
-https://github.com/apple-oss-distributions/libresolv/tree/libresolv-68
+https://github.com/apple-oss-distributions/libresolv/tree/libresolv-96
 
 ## Updating Source
 
