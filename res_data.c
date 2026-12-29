@@ -346,6 +346,13 @@ res_querydomain(const char *name,
 
 u_int
 res_randomid(void) {
+#ifdef __APPLE__
+	/*
+	 * The number does not depend on _res. Functions that work on a caller's
+	 * own state call this from any thread, so do not initialize _res here.
+	 */
+	return (arc4random());
+#else
 	res_state statp = &_res;
 	if ((statp->options & RES_INIT) == 0U && res_init() == -1) {
 		RES_SET_H_ERRNO(statp, NETDB_INTERNAL);
@@ -353,6 +360,7 @@ res_randomid(void) {
 	}
 
 	return (res_nrandomid(statp));
+#endif
 }
 
 #ifndef __APPLE__
